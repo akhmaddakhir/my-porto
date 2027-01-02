@@ -363,9 +363,6 @@ export function AboutPolaroid() {
 
         <div
           ref={cardRef}
-          role="button"
-          tabIndex={0}
-          aria-label="Polaroid card, drag to reveal the About me link"
           onPointerEnter={() => {
             cardHoveredRef.current = true;
             if (!draggingRef.current) {
@@ -389,20 +386,7 @@ export function AboutPolaroid() {
             }
           }}
           onPointerDown={handlePointerDown}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              const moved =
-                Math.hypot(offsetRef.current.x, offsetRef.current.y) > 16;
-              offsetRef.current = moved ? { x: 0, y: 0 } : { x: -165, y: 12 };
-              syncCardTransform(
-                offsetRef.current.x,
-                offsetRef.current.y,
-                false,
-              );
-            }
-          }}
-          className={`absolute flex w-[195px] touch-none select-none flex-col items-center rounded-[8px] bg-canvas p-3 pb-2 text-ink shadow-[0_18px_40px_rgba(0,0,0,0.48)] hover:shadow-[0_26px_54px_rgba(0,0,0,0.62)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft sm:w-[210px] ${
+          className={`absolute flex w-[195px] touch-none select-none flex-col items-center rounded-[8px] bg-canvas p-3 pb-2 text-ink shadow-[0_18px_40px_rgba(0,0,0,0.48)] hover:shadow-[0_26px_54px_rgba(0,0,0,0.62)] sm:w-[210px] ${
             isDragging
               ? "cursor-grabbing shadow-[0_24px_52px_rgba(0,0,0,0.65)]"
               : "cursor-grab"

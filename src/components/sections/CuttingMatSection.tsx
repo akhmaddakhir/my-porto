@@ -185,7 +185,7 @@ export function CuttingMatSection() {
         <h2 className="font-display text-3xl tracking-[-0.02em] text-canvas sm:text-4xl">
           Project Folio
         </h2>
-        <span className="font-mono text-xs text-canvas/50">
+        <span className="font-mono text-xs text-canvas/75">
           {activeProject.index} / 0{FOLIO_PROJECTS.length}
         </span>
       </div>
@@ -206,16 +206,18 @@ export function CuttingMatSection() {
             return (
               <button
                 key={project.id}
+                id={`project-tab-${project.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`project-panel-${project.id}`}
                 onClick={() => handleTabSelect(index)}
                 className={`cursor-pointer rounded-t-[10px] border border-b-0 px-4 py-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 ${
                   isActive
                     ? "border-canvas/20 bg-surface-elevated text-ink shadow-[0_-6px_18px_rgba(0,0,0,0.2)]"
-                    : "border-canvas/10 bg-canvas/10 text-canvas/65 hover:bg-canvas/15 hover:text-canvas"
+                    : "border-canvas/10 bg-canvas/10 text-canvas/85 hover:bg-canvas/15 hover:text-canvas"
                 }`}>
-                <span className="font-mono text-[11px] opacity-65">
+                <span className="font-mono text-[11px] opacity-80">
                   {project.index}
                 </span>{" "}
                 <span className="ml-1.5 font-display text-base tracking-[-0.01em] sm:text-lg">
@@ -227,7 +229,9 @@ export function CuttingMatSection() {
         </div>
 
         <div
+          id={`project-panel-${activeProject.id}`}
           role="tabpanel"
+          aria-labelledby={`project-tab-${activeProject.id}`}
           className="relative z-10 rounded-b-[14px] rounded-tr-[14px] border border-canvas/20 bg-surface-elevated p-6 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10">
           <div className="flex flex-col gap-7 md:flex-row md:items-center md:gap-10">
             <div
@@ -282,8 +286,8 @@ export function CuttingMatSection() {
                     aria-label="Previous project"
                     disabled={activeSlide === 0}
                     onClick={() => scrollToSlide(Math.max(0, activeSlide - 1))}
-                    className="absolute top-1/2 left-3 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface-elevated/90 text-ink shadow-xs transition-opacity hover:bg-surface disabled:pointer-events-none disabled:opacity-25">
-                    <CaretLeft size={15} weight="bold" aria-hidden="true" />
+                    className="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface-elevated/90 text-ink shadow-xs transition-opacity hover:bg-surface disabled:pointer-events-none disabled:opacity-25">
+                    <CaretLeft size={16} weight="bold" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -297,27 +301,30 @@ export function CuttingMatSection() {
                         ),
                       )
                     }
-                    className="absolute top-1/2 right-3 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface-elevated/90 text-ink shadow-xs transition-opacity hover:bg-surface disabled:pointer-events-none disabled:opacity-25">
-                    <CaretRight size={15} weight="bold" aria-hidden="true" />
+                    className="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-hairline bg-surface-elevated/90 text-ink shadow-xs transition-opacity hover:bg-surface disabled:pointer-events-none disabled:opacity-25">
+                    <CaretRight size={16} weight="bold" aria-hidden="true" />
                   </button>
 
-                  <div className="flex shrink-0 items-center justify-center gap-2.5 pt-1.5 pb-2.5">
+                  <div className="flex shrink-0 items-center justify-center gap-2 pt-1 pb-2">
                     <span className="font-mono text-[11px] font-medium text-ink">
                       {activeProject.labeledSlides[activeSlide]?.title}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center">
                       {activeProject.labeledSlides.map((item, idx) => (
                         <button
                           key={item.id}
                           type="button"
                           aria-label={`View ${item.title}`}
                           onClick={() => scrollToSlide(idx)}
-                          className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                            activeSlide === idx
-                              ? "w-4 bg-ink"
-                              : "w-1.5 bg-ink/25"
-                          }`}
-                        />
+                          className="flex h-6 min-w-6 cursor-pointer items-center justify-center">
+                          <span
+                            className={`h-1.5 rounded-full transition-all ${
+                              activeSlide === idx
+                                ? "w-4 bg-ink"
+                                : "w-1.5 bg-ink/35"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -364,19 +371,22 @@ export function CuttingMatSection() {
                   </div>
 
                   {activeProject.screens.length > 1 ? (
-                    <div className="flex shrink-0 items-center justify-center gap-1.5 pb-2.5 sm:hidden">
+                    <div className="flex shrink-0 items-center justify-center pb-1.5 sm:hidden">
                       {activeProject.screens.map((src, idx) => (
                         <button
                           key={src}
                           type="button"
                           aria-label={`View screen ${idx + 1}`}
                           onClick={() => scrollToSlide(idx)}
-                          className={`h-1.5 rounded-full transition-all ${
-                            activeSlide === idx
-                              ? "w-4 bg-ink"
-                              : "w-1.5 bg-ink/25"
-                          }`}
-                        />
+                          className="flex h-6 min-w-6 cursor-pointer items-center justify-center">
+                          <span
+                            className={`h-1.5 rounded-full transition-all ${
+                              activeSlide === idx
+                                ? "w-4 bg-ink"
+                                : "w-1.5 bg-ink/35"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   ) : null}

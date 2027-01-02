@@ -42,7 +42,7 @@ export function HeroSection() {
         <div className="relative z-20 sm:col-span-6 md:col-span-5">
           <DakhirSignature className="-ml-3 w-[150px] sm:-ml-4 sm:w-[175px] md:w-[195px] lg:-ml-5 lg:w-[220px]" />
 
-          <p className="mt-2 font-serif text-base text-accent/85 sm:mt-3 sm:text-lg md:text-xl lg:mt-4 lg:text-2xl">
+          <p className="mt-2 font-serif text-base text-accent sm:mt-3 sm:text-lg md:text-xl lg:mt-4 lg:text-2xl">
             {PROFILE.role}
           </p>
 

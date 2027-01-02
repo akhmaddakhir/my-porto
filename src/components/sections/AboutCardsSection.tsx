@@ -97,7 +97,7 @@ export function AboutCardsSection() {
             <h2 className="font-hand text-[16px] leading-snug text-canvas sm:text-[17px] md:text-[18px] lg:text-[20px]">
               What I can talk about for hours
             </h2>
-            <p className="pl-5 font-hand text-[13.5px] leading-snug text-canvas/90 sm:pl-6 sm:text-[14px] md:text-[15px] lg:pl-8 lg:text-[16.5px]">
+            <p className="pl-5 font-hand text-[13.5px] leading-snug text-canvas sm:pl-6 sm:text-[14px] md:text-[15px] lg:pl-8 lg:text-[16.5px]">
               (besides code)
             </p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 font-hand text-[14.5px] leading-[1.25] text-canvas/95 sm:mt-1.5 sm:text-[14.5px] md:text-[16px] lg:mt-2.5 lg:space-y-1 lg:text-[17.5px] lg:leading-[1.35]">

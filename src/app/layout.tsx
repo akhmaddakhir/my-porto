@@ -9,6 +9,7 @@ import {
   Patrick_Hand,
 } from "next/font/google";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { getSiteUrl } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,8 +52,62 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
+const SITE_TITLE =
+  "Akhmad Daqiqul Mu'akhkhir (Akhmad Dakhir) | Mobile App Developer";
+const SITE_DESCRIPTION =
+  "Portfolio of Akhmad Daqiqul Mu'akhkhir (Akhmad Dakhir) — Mobile App Developer building fast, thoughtful, and easy-to-use mobile and web apps.";
+
 export const metadata: Metadata = {
-  title: "Akhmad Dakhir | Mobile App Developer",
+  metadataBase: new URL(getSiteUrl()),
+  alternates: {
+    canonical: "/",
+  },
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Akhmad Daqiqul Mu'akhkhir",
+    "Akhmad Daqiqul",
+    "Daqiqul Mu'akhkhir",
+    "Akhmad Dakhir",
+    "Dakhir",
+    "Muakhkhir",
+    "Muakhir",
+    "Mobile App Developer",
+    "Portfolio",
+  ],
+  openGraph: {
+    type: "website",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Akhmad Dakhir",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Akhmad Daqiqul Mu'akhkhir",
+  alternateName: [
+    "Akhmad Dakhir",
+    "Akhmad Daqiqul",
+    "Daqiqul Mu'akhkhir",
+    "Dakhir",
+    "Muakhkhir",
+    "Muakhir",
+  ],
+  jobTitle: "Mobile App Developer",
+  email: "mailto:akhmaddaqiqulm@gmail.com",
+  sameAs: [
+    "https://github.com/akhmaddakhir",
+    "https://linkedin.com/in/akhmad-daqiqul",
+    "https://instagram.com/dakirkurkirkur",
+    "https://grafikarsa.com/akhmaddakhir",
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -62,6 +117,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${patrickHand.variable} ${gloriaHallelujah.variable} ${caveat.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
