@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f6f4ef;
+  --surface: #ece8df;
+  --surface-elevated: #faf8f4;
+  --ink: #1e1d1b;
+  --ink-muted: #5f5b54;
+  --ink-subtle: #8c867c;
+  --border-hairline: #ddd7cc;
+  --accent: #5b6758;
+  --accent-soft: #e3e7e0;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-hand: var(--font-hand);
+  --font-marker: var(--font-marker);
+  --font-signature: var(--font-signature);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes steam-rise {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes lyric-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes web-scroll-pan {
+  0%,
+  14% {
+    transform: translate3d(0, 0, 0);
+  }
+  50%,
+  64% {
+    transform: translate3d(0, -68%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.svg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.svg-steam {
+  animation: steam-rise 3.4s ease-in-out infinite;
+}
+
+.svg-float {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+.lyric-marquee {
+  animation: lyric-marquee 96s linear infinite;
+}
+
+.web-scroll-pan {
+  animation: web-scroll-pan 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-draw,
+  .svg-steam,
+  .svg-float,
+  .lyric-marquee,
+  .web-scroll-pan {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
