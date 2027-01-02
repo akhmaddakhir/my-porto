@@ -5,5 +5,5 @@ export function getSiteUrl(): string {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : undefined);
 
-  return configured ?? "http://localhost:3000";
+  return configured ?? "https://akhmaddakhir.me";
 }
