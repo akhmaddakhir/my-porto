@@ -62,6 +62,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "_lzjm-5M_vKtuGepaklm-9rqXrfSex0is2DtG48JKRY",
+  },
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
