@@ -304,13 +304,24 @@ export function HeroToShowcaseFlow({ children }: HeroToShowcaseFlowProps) {
       const currentX = lerp(originCenterX, targetCenterX, alignT);
 
       // Converge from spread-out notebook positions into a neat, compact stacked deck before Category 1
-      const isSmUp = window.innerWidth >= 640;
-      const isMdUp = window.innerWidth >= 768;
+      const w = window.innerWidth;
+      const isSmUp = w >= 640;
+      const isMdUp = w >= 768;
+      const isLgUp = w >= 1024;
       const convergeT = easeInOutCubic(
         clamp01((smoothProgress - convergeStart) / convergeSpan),
       );
-      const targetDeckScale = isMdUp ? 0.88 : isSmUp ? 0.84 : 0.8;
-      const deckScale = lerp(isSmUp ? 1 : 0.88, targetDeckScale, convergeT);
+      const startDeckScale = isLgUp
+        ? 1
+        : isMdUp
+          ? 0.92
+          : isSmUp
+            ? 0.84
+            : w >= 420
+              ? 0.86
+              : 0.78;
+      const targetDeckScale = isMdUp ? 0.88 : isSmUp ? 0.82 : 0.72;
+      const deckScale = lerp(startDeckScale, targetDeckScale, convergeT);
       const currentY = lerp(0, showcaseYDelta, convergeT);
 
       // Handoff: while on Page 4 (targetProgress <= 0), the scraps stay attached inside
@@ -376,11 +387,9 @@ export function HeroToShowcaseFlow({ children }: HeroToShowcaseFlowProps) {
         deckScale * (lerp(1, 0.94, convergeT) + phase3 * 0.06 + pullUp3 * 0.03);
       const s3Z = phase3 >= 0.5 ? 50 : 10;
 
-      // Only narrow the right-side paper width during the actual merge phase (not while descending)
-      const mergeT = easeInOutCubic(clamp01((convergeT - 0.45) / 0.55));
-      const s1Width = isSmUp ? 305 : lerp(285, 240, mergeT);
-      const s2Width = isSmUp ? 305 : lerp(290, 235, mergeT);
-      const s3Width = isSmUp ? 270 : lerp(260, 235, mergeT);
+      const s1Width = isSmUp ? 305 : 285;
+      const s2Width = isSmUp ? 305 : 290;
+      const s3Width = isSmUp ? 270 : 260;
 
       s1.style.width = `${s1Width.toFixed(1)}px`;
       s1.style.zIndex = String(s1Z);
@@ -407,7 +416,12 @@ export function HeroToShowcaseFlow({ children }: HeroToShowcaseFlowProps) {
       }
     };
 
+    let lastWidth = window.innerWidth;
     const onResize = () => {
+      const nextWidth = window.innerWidth;
+      // Ignore mobile URL bar height-only resizes that cause scroll jitter
+      if (nextWidth < 640 && nextWidth === lastWidth) return;
+      lastWidth = nextWidth;
       measure();
       scheduleFrame();
     };

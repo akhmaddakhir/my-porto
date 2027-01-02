@@ -21,7 +21,7 @@ export function NotebookRunway({ children }: NotebookShellProps) {
   return (
     <div
       data-book-runway
-      className="group relative min-h-[280dvh] sm:min-h-[340dvh]">
+      className="group relative min-h-[280svh] sm:min-h-[340svh]">
       <div data-book-sticky className="sticky top-12 sm:top-14 lg:top-[76px]">
         {children}
       </div>

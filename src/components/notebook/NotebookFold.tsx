@@ -263,7 +263,7 @@ export function NotebookFold({
 
   return (
     <div ref={containerRef} className="relative flex flex-col">
-      <div className="relative h-[calc(100dvh-88px)] min-h-[440px] max-h-[600px] sm:h-[clamp(420px,66dvh,560px)] sm:min-h-0 sm:max-h-none">
+      <div className="relative h-[calc(100svh-88px)] min-h-[440px] max-h-[600px] sm:h-[clamp(420px,66svh,560px)] sm:min-h-0 sm:max-h-none">
         {pages.map((page, index) => (
           <div
             key={index}
